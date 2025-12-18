@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TestHub Pro - Reports & Analytics | Fluent 2 Wireframe</title>
+  <link rel="stylesheet" href="assets/fluent2-tokens.css">
+  <link rel="stylesheet" href="assets/fluent2-components.css">
+  <style>
+    /* ============================================
+     * PAGE LAYOUT
+     * ============================================ */
+    .app-shell {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sidebar (compact) */
+    .sidebar {
+      width: 56px;
+      background-color: var(--bg-card);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--spacing-m) 0;
+      flex-shrink: 0;
+    }
+
+    .sidebar-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--brand-80), var(--brand-100));
+      border-radius: var(--radius-medium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .sidebar-logo svg {
+      width: 22px;
+      height: 22px;
+      fill: white;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xs);
+      flex: 1;
+    }
+
+    .sidebar-item {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-medium);
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .sidebar-item:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .sidebar-item.active {
+      background-color: var(--bg-selected);
+      color: var(--brand-80);
+    }
+
+    .sidebar-item svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+    }
+
+    /* ============================================
+     * MAIN CONTENT
+     * ============================================ */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+    }
+
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-m) var(--spacing-xl);
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      height: 56px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-l);
+    }
+
+    .page-title {
+      font-size: var(--font-size-500);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-m);
+    }
+
+    /* ============================================
+     * REPORTS CONTENT
+     * ============================================ */
+    .reports-content {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Report Sidebar */
+    .report-sidebar {
+      width: 280px;
+      background-color: var(--bg-card);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .report-sidebar-header {
+      padding: var(--spacing-l);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .report-search {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-s);
+      padding: var(--spacing-s) var(--spacing-m);
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-medium);
+    }
+
+    .report-search svg {
+      width: 16px;
+      height: 16px;
+      color: var(--text-tertiary);
+    }
+
+    .report-search input {
+      flex: 1;
+      border: none;
+      background: none;
+      font-size: var(--font-size-300);
+      outline: none;
+    }
+
+    .report-search input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .report-categories {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--spacing-m);
+    }
+
+    .report-category {
+      margin-bottom: var(--spacing-l);
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-s);
+      padding: var(--spacing-s);
+      font-size: var(--font-size-200);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .category-header svg {
+      width: 16px;
+      height: 16px;
+      transition: transform var(--duration-fast);
+    }
+
+    .category-header.expanded svg {
+      transform: rotate(90deg);
+    }
+
+    .report-list {
+      list-style: none;
+      margin-left: var(--spacing-l);
+    }
+
+    .report-list-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-m);
+      padding: var(--spacing-s) var(--spacing-m);
+      border-radius: var(--radius-medium);
+      cursor: pointer;
+      font-size: var(--font-size-300);
+      color: var(--text-secondary);
+    }
+
+    .report-list-item:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .report-list-item.active {
+      background-color: var(--bg-selected);
+      color: var(--brand-80);
+    }
+
+    .report-list-item svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .favorite-star {
+      margin-left: auto;
+      color: var(--warning-border);
+    }
+
+    .favorite-star.empty {
+      color: var(--text-tertiary);
+      opacity: 0;
+    }
+
+    .report-list-item:hover .favorite-star {
+      opacity: 1;
+    }
+
+    /* ============================================
+     * REPORT VIEWER
+     * ============================================ */
+    .report-viewer {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .report-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-l) var(--spacing-xl);
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .report-title-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xs);
+    }
+
+    .report-title {
+      font-size: var(--font-size-500);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .report-subtitle {
+      font-size: var(--font-size-200);
+      color: var(--text-secondary);
+    }
+
+    .report-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-m);
+    }
+
+    .date-range-picker {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-s);
+      padding: var(--spacing-xs) var(--spacing-m);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-medium);
+      font-size: var(--font-size-300);
+      cursor: pointer;
+    }
+
+    .date-range-picker svg {
+      width: 16px;
+      height: 16px;
+      color: var(--text-secondary);
+    }
+
+    .filter-dropdown {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      padding: var(--spacing-xs) var(--spacing-m);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-medium);
+      font-size: var(--font-size-300);
+      cursor: pointer;
+    }
+
+    .filter-dropdown svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Report Content Area */
+    .report-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--spacing-xl);
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--spacing-l);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .kpi-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xlarge);
+      padding: var(--spacing-l);
+    }
+
+    .kpi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-m);
+    }
+
+    .kpi-label {
+      font-size: var(--font-size-200);
+      color: var(--text-secondary);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .kpi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-medium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kpi-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .kpi-icon.blue {
+      background-color: var(--info-background);
+      color: var(--info-foreground);
+    }
+
+    .kpi-icon.green {
+      background-color: var(--success-background);
+      color: var(--success-foreground);
+    }
+
+    .kpi-icon.red {
+      background-color: var(--error-background);
+      color: var(--error-foreground);
+    }
+
+    .kpi-icon.yellow {
+      background-color: var(--warning-background);
+      color: var(--warning-foreground);
+    }
+
+    .kpi-value {
+      font-size: var(--font-size-700);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .kpi-trend {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      font-size: var(--font-size-200);
+    }
+
+    .kpi-trend.positive {
+      color: var(--success-foreground);
+    }
+
+    .kpi-trend.negative {
+      color: var(--error-foreground);
+    }
+
+    .kpi-trend svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--spacing-l);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .chart-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xlarge);
+      overflow: hidden;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-l);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .chart-title {
+      font-size: var(--font-size-400);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .chart-actions {
+      display: flex;
+      gap: var(--spacing-xs);
+    }
+
+    .chart-action-btn {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-small);
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: var(--text-tertiary);
+    }
+
+    .chart-action-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .chart-action-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .chart-body {
+      padding: var(--spacing-l);
+    }
+
+    /* Chart Placeholders */
+    .chart-placeholder {
+      height: 280px;
+      background: linear-gradient(135deg, var(--bg-subtle) 0%, var(--neutral-6) 100%);
+      border-radius: var(--radius-medium);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Line Chart */
+    .line-chart {
+      position: relative;
+      height: 280px;
+    }
+
+    .line-chart-grid {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .grid-line {
+      height: 1px;
+      background-color: var(--border-subtle);
+      position: relative;
+    }
+
+    .grid-line::before {
+      content: attr(data-value);
+      position: absolute;
+      left: -30px;
+      top: -8px;
+      font-size: var(--font-size-100);
+      color: var(--text-tertiary);
+    }
+
+    .line-chart-svg {
+      position: absolute;
+      inset: 0;
+      padding: 0 30px;
+    }
+
+    .chart-line {
+      fill: none;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .chart-line.passed {
+      stroke: var(--success-foreground);
+    }
+
+    .chart-line.failed {
+      stroke: var(--error-foreground);
+    }
+
+    .chart-area {
+      opacity: 0.1;
+    }
+
+    .chart-area.passed {
+      fill: var(--success-foreground);
+    }
+
+    .x-axis-labels {
+      display: flex;
+      justify-content: space-between;
+      padding: var(--spacing-s) 30px 0;
+      font-size: var(--font-size-100);
+      color: var(--text-tertiary);
+    }
+
+    /* Donut Chart */
+    .donut-chart-container {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xl);
+      padding: var(--spacing-l) 0;
+    }
+
+    .donut-chart {
+      width: 180px;
+      height: 180px;
+      position: relative;
+    }
+
+    .donut-chart svg {
+      transform: rotate(-90deg);
+    }
+
+    .donut-segment {
+      fill: none;
+      stroke-width: 24;
+    }
+
+    .donut-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .donut-value {
+      font-size: var(--font-size-700);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .donut-label {
+      font-size: var(--font-size-200);
+      color: var(--text-secondary);
+    }
+
+    .donut-legend {
+      flex: 1;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-m);
+      padding: var(--spacing-s) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .legend-item:last-child {
+      border-bottom: none;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--radius-small);
+    }
+
+    .legend-dot.passed { background-color: var(--success-foreground); }
+    .legend-dot.failed { background-color: var(--error-foreground); }
+    .legend-dot.blocked { background-color: var(--warning-border); }
+    .legend-dot.skipped { background-color: var(--neutral-30); }
+
+    .legend-label {
+      flex: 1;
+      font-size: var(--font-size-300);
+    }
+
+    .legend-value {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .legend-percent {
+      font-size: var(--font-size-200);
+      color: var(--text-secondary);
+      width: 50px;
+      text-align: right;
+    }
+
+    /* Bar Chart */
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--spacing-m);
+      height: 200px;
+      padding-top: var(--spacing-l);
+    }
+
+    .bar-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-xs);
+    }
+
+    .bar {
+      width: 100%;
+      max-width: 60px;
+      border-radius: var(--radius-small) var(--radius-small) 0 0;
+      transition: height var(--duration-normal);
+    }
+
+    .bar.passed { background-color: var(--success-foreground); }
+    .bar.failed { background-color: var(--error-foreground); }
+    .bar.mixed {
+      background: linear-gradient(to top, var(--error-foreground) 0%, var(--error-foreground) 20%, var(--success-foreground) 20%);
+    }
+
+    .bar-label {
+      font-size: var(--font-size-100);
+      color: var(--text-tertiary);
+      text-align: center;
+    }
+
+    /* Data Table */
+    .data-section {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xlarge);
+      overflow: hidden;
+    }
+
+    .data-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-l);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .data-title {
+      font-size: var(--font-size-400);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: var(--spacing-m) var(--spacing-l);
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .data-table th {
+      background-color: var(--bg-subtle);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-secondary);
+      font-size: var(--font-size-200);
+    }
+
+    .data-table tbody tr:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .mini-bar {
+      display: flex;
+      height: 8px;
+      border-radius: var(--radius-circular);
+      overflow: hidden;
+      background-color: var(--neutral-10);
+      width: 120px;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+    }
+
+    .mini-bar-fill.passed { background-color: var(--success-foreground); }
+    .mini-bar-fill.failed { background-color: var(--error-foreground); }
+
+    .pass-rate {
+      font-weight: var(--font-weight-medium);
+    }
+
+    .pass-rate.good { color: var(--success-foreground); }
+    .pass-rate.warning { color: var(--warning-foreground); }
+    .pass-rate.bad { color: var(--error-foreground); }
+
+    /* Trend Arrow */
+    .trend-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-xxs);
+      font-size: var(--font-size-200);
+    }
+
+    .trend-indicator.up { color: var(--success-foreground); }
+    .trend-indicator.down { color: var(--error-foreground); }
+    .trend-indicator.stable { color: var(--text-tertiary); }
+
+    .trend-indicator svg {
+      width: 12px;
+      height: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Collapsed Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+        </svg>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="sidebar-item" href="01-dashboard.html">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+          </svg>
+        </a>
+        <a class="sidebar-item" href="03-test-cases.html">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6z"/>
+          </svg>
+        </a>
+        <a class="sidebar-item">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+          </svg>
+        </a>
+        <a class="sidebar-item" href="05-test-execution.html">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7L8 5z"/>
+          </svg>
+        </a>
+        <a class="sidebar-item" href="06-defects.html">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5c-.49 0-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8z"/>
+          </svg>
+        </a>
+        <a class="sidebar-item active" href="07-reports.html">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+          </svg>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="sidebar-item">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/>
+          </svg>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-left">
+          <h1 class="page-title">Reports & Analytics</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/>
+            </svg>
+            Save Report
+          </button>
+          <button class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+            </svg>
+            Export
+          </button>
+          <button class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+            New Report
+          </button>
+        </div>
+      </header>
+
+      <div class="reports-content">
+        <!-- Report Sidebar -->
+        <div class="report-sidebar">
+          <div class="report-sidebar-header">
+            <div class="report-search">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z"/>
+              </svg>
+              <input type="text" placeholder="Search reports...">
+            </div>
+          </div>
+          <div class="report-categories">
+            <div class="report-category">
+              <div class="category-header expanded">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+                Favorites
+              </div>
+              <ul class="report-list">
+                <li class="report-list-item active">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                  </svg>
+                  Test Execution Summary
+                  <svg class="favorite-star" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                  </svg>
+                </li>
+                <li class="report-list-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5c-.49 0-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8z"/>
+                  </svg>
+                  Defect Trends
+                  <svg class="favorite-star" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                  </svg>
+                </li>
+              </ul>
+            </div>
+
+            <div class="report-category">
+              <div class="category-header expanded">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+                Test Execution
+              </div>
+              <ul class="report-list">
+                <li class="report-list-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+                  </svg>
+                  Pass/Fail Analysis
+                  <svg class="favorite-star empty" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                    <path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/>
+                  </svg>
+                </li>
+                <li class="report-list-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2z"/>
+                  </svg>
+                  Test Run History
+                  <svg class="favorite-star empty" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                    <path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24z"/>
+                  </svg>
+                </li>
+                <li class="report-list-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3z"/>
+                  </svg>
+                  Tester Workload
+                  <svg class="favorite-star empty" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                    <path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24z"/>
+                  </svg>
+                </li>
+              </ul>
+            </div>
+
+            <div class="report-category">
+              <div class="category-header expanded">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+                Coverage
+              </div>
+              <ul class="report-list">
+                <li class="report-list-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+                  </svg>
+                  Requirements Coverage
+                  <svg class="favorite-star empty" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                    <path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24z"/>
+                  </svg>
+                </li>
+                <li class="report-list-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17 7h-4v2h4c1.65 0 3 1.35 3 3s-1.35 3-3 3h-4v2h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/>
+                  </svg>
+                  Traceability Matrix
+                  <svg class="favorite-star empty" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                    <path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24z"/>
+                  </svg>
+                </li>
+              </ul>
+            </div>
+
+            <div class="report-category">
+              <div class="category-header expanded">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+                Defects
+              </div>
+              <ul class="report-list">
+                <li class="report-list-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+                  </svg>
+                  Defect Density
+                  <svg class="favorite-star empty" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                    <path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24z"/>
+                  </svg>
+                </li>
+                <li class="report-list-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2z"/>
+                  </svg>
+                  Time to Resolution
+                  <svg class="favorite-star empty" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                    <path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24z"/>
+                  </svg>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Report Viewer -->
+        <div class="report-viewer">
+          <div class="report-header">
+            <div class="report-title-section">
+              <h2 class="report-title">Test Execution Summary</h2>
+              <p class="report-subtitle">Sprint 24 test execution metrics and trends</p>
+            </div>
+            <div class="report-controls">
+              <div class="date-range-picker">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/>
+                </svg>
+                Dec 9 - Dec 22, 2025
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M7 10l5 5 5-5z"/>
+                </svg>
+              </div>
+              <div class="filter-dropdown">
+                All Test Plans
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M7 10l5 5 5-5z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-body">
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-header">
+                  <span class="kpi-label">Total Tests Executed</span>
+                  <div class="kpi-icon blue">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7L8 5z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="kpi-value">2,847</div>
+                <div class="kpi-trend positive">
+                  <svg viewBox="0 0 12 12" fill="currentColor">
+                    <path d="M6 3l4 5H2l4-5z"/>
+                  </svg>
+                  +12% vs last sprint
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-header">
+                  <span class="kpi-label">Pass Rate</span>
+                  <div class="kpi-icon green">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="kpi-value">87.3%</div>
+                <div class="kpi-trend positive">
+                  <svg viewBox="0 0 12 12" fill="currentColor">
+                    <path d="M6 3l4 5H2l4-5z"/>
+                  </svg>
+                  +2.1% improvement
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-header">
+                  <span class="kpi-label">Defects Found</span>
+                  <div class="kpi-icon red">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5c-.49 0-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="kpi-value">47</div>
+                <div class="kpi-trend negative">
+                  <svg viewBox="0 0 12 12" fill="currentColor">
+                    <path d="M6 9l4-5H2l4 5z"/>
+                  </svg>
+                  +8 from last sprint
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-header">
+                  <span class="kpi-label">Avg. Execution Time</span>
+                  <div class="kpi-icon yellow">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="kpi-value">4.2m</div>
+                <div class="kpi-trend positive">
+                  <svg viewBox="0 0 12 12" fill="currentColor">
+                    <path d="M6 3l4 5H2l4-5z"/>
+                  </svg>
+                  -18% faster
+                </div>
+              </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-grid">
+              <!-- Execution Trend Chart -->
+              <div class="chart-card">
+                <div class="chart-header">
+                  <h3 class="chart-title">Execution Trend</h3>
+                  <div class="chart-actions">
+                    <button class="chart-action-btn">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="chart-body">
+                  <div class="line-chart">
+                    <div class="line-chart-grid">
+                      <div class="grid-line" data-value="100%"></div>
+                      <div class="grid-line" data-value="75%"></div>
+                      <div class="grid-line" data-value="50%"></div>
+                      <div class="grid-line" data-value="25%"></div>
+                      <div class="grid-line" data-value="0%"></div>
+                    </div>
+                    <svg class="line-chart-svg" viewBox="0 0 500 280" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="passedGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" style="stop-color: var(--success-foreground); stop-opacity: 0.3"/>
+                          <stop offset="100%" style="stop-color: var(--success-foreground); stop-opacity: 0"/>
+                        </linearGradient>
+                      </defs>
+                      <path class="chart-area passed" d="M0,70 L83,60 L166,45 L250,55 L333,40 L416,35 L500,30 L500,280 L0,280 Z" fill="url(#passedGradient)"/>
+                      <path class="chart-line passed" d="M0,70 L83,60 L166,45 L250,55 L333,40 L416,35 L500,30"/>
+                      <path class="chart-line failed" d="M0,240 L83,250 L166,235 L250,245 L333,230 L416,235 L500,225"/>
+                    </svg>
+                  </div>
+                  <div class="x-axis-labels">
+                    <span>Dec 9</span>
+                    <span>Dec 11</span>
+                    <span>Dec 13</span>
+                    <span>Dec 15</span>
+                    <span>Dec 17</span>
+                    <span>Dec 19</span>
+                    <span>Dec 22</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Status Distribution -->
+              <div class="chart-card">
+                <div class="chart-header">
+                  <h3 class="chart-title">Status Distribution</h3>
+                  <div class="chart-actions">
+                    <button class="chart-action-btn">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="chart-body">
+                  <div class="donut-chart-container">
+                    <div class="donut-chart">
+                      <svg viewBox="0 0 180 180">
+                        <circle class="donut-segment" cx="90" cy="90" r="70" stroke="var(--success-foreground)" stroke-dasharray="384 440"/>
+                        <circle class="donut-segment" cx="90" cy="90" r="70" stroke="var(--error-foreground)" stroke-dasharray="44 440" stroke-dashoffset="-384"/>
+                        <circle class="donut-segment" cx="90" cy="90" r="70" stroke="var(--warning-border)" stroke-dasharray="12 440" stroke-dashoffset="-428"/>
+                      </svg>
+                      <div class="donut-center">
+                        <div class="donut-value">2,847</div>
+                        <div class="donut-label">Total</div>
+                      </div>
+                    </div>
+                    <div class="donut-legend">
+                      <div class="legend-item">
+                        <span class="legend-dot passed"></span>
+                        <span class="legend-label">Passed</span>
+                        <span class="legend-value">2,485</span>
+                        <span class="legend-percent">87.3%</span>
+                      </div>
+                      <div class="legend-item">
+                        <span class="legend-dot failed"></span>
+                        <span class="legend-label">Failed</span>
+                        <span class="legend-value">286</span>
+                        <span class="legend-percent">10.0%</span>
+                      </div>
+                      <div class="legend-item">
+                        <span class="legend-dot blocked"></span>
+                        <span class="legend-label">Blocked</span>
+                        <span class="legend-value">52</span>
+                        <span class="legend-percent">1.8%</span>
+                      </div>
+                      <div class="legend-item">
+                        <span class="legend-dot skipped"></span>
+                        <span class="legend-label">Skipped</span>
+                        <span class="legend-value">24</span>
+                        <span class="legend-percent">0.9%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="data-section">
+              <div class="data-header">
+                <h3 class="data-title">Test Suite Breakdown</h3>
+                <button class="btn btn-secondary btn-small">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                  </svg>
+                  Export CSV
+                </button>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Test Suite</th>
+                    <th>Total</th>
+                    <th>Passed</th>
+                    <th>Failed</th>
+                    <th>Pass Rate</th>
+                    <th>Progress</th>
+                    <th>Trend</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Authentication</td>
+                    <td>156</td>
+                    <td>148</td>
+                    <td>8</td>
+                    <td><span class="pass-rate good">94.9%</span></td>
+                    <td>
+                      <div class="mini-bar">
+                        <div class="mini-bar-fill passed" style="width: 94.9%;"></div>
+                        <div class="mini-bar-fill failed" style="width: 5.1%;"></div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="trend-indicator up">
+                        <svg viewBox="0 0 12 12" fill="currentColor">
+                          <path d="M6 3l4 5H2l4-5z"/>
+                        </svg>
+                        +2.3%
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Shopping Cart</td>
+                    <td>248</td>
+                    <td>219</td>
+                    <td>29</td>
+                    <td><span class="pass-rate good">88.3%</span></td>
+                    <td>
+                      <div class="mini-bar">
+                        <div class="mini-bar-fill passed" style="width: 88.3%;"></div>
+                        <div class="mini-bar-fill failed" style="width: 11.7%;"></div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="trend-indicator down">
+                        <svg viewBox="0 0 12 12" fill="currentColor">
+                          <path d="M6 9l4-5H2l4 5z"/>
+                        </svg>
+                        -1.2%
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Checkout</td>
+                    <td>312</td>
+                    <td>267</td>
+                    <td>45</td>
+                    <td><span class="pass-rate warning">85.6%</span></td>
+                    <td>
+                      <div class="mini-bar">
+                        <div class="mini-bar-fill passed" style="width: 85.6%;"></div>
+                        <div class="mini-bar-fill failed" style="width: 14.4%;"></div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="trend-indicator stable">
+                        <svg viewBox="0 0 12 12" fill="currentColor">
+                          <path d="M2 6h8"/>
+                        </svg>
+                        0%
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>User Profile</td>
+                    <td>89</td>
+                    <td>85</td>
+                    <td>4</td>
+                    <td><span class="pass-rate good">95.5%</span></td>
+                    <td>
+                      <div class="mini-bar">
+                        <div class="mini-bar-fill passed" style="width: 95.5%;"></div>
+                        <div class="mini-bar-fill failed" style="width: 4.5%;"></div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="trend-indicator up">
+                        <svg viewBox="0 0 12 12" fill="currentColor">
+                          <path d="M6 3l4 5H2l4-5z"/>
+                        </svg>
+                        +4.1%
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Product Search</td>
+                    <td>176</td>
+                    <td>132</td>
+                    <td>44</td>
+                    <td><span class="pass-rate bad">75.0%</span></td>
+                    <td>
+                      <div class="mini-bar">
+                        <div class="mini-bar-fill passed" style="width: 75%;"></div>
+                        <div class="mini-bar-fill failed" style="width: 25%;"></div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="trend-indicator down">
+                        <svg viewBox="0 0 12 12" fill="currentColor">
+                          <path d="M6 9l4-5H2l4 5z"/>
+                        </svg>
+                        -8.2%
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
