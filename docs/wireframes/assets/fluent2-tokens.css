@@ -1,0 +1,235 @@
+/**
+ * TestHub Pro - Fluent 2 Design Tokens
+ * Microsoft Fluent 2 Design System Color Palette & Design Tokens
+ * Based on https://fluent2.microsoft.design/
+ */
+
+:root {
+  /* ============================================
+   * BRAND COLORS - Primary Brand Palette
+   * ============================================ */
+  --brand-10: #061724;
+  --brand-20: #082338;
+  --brand-30: #0A2E4A;
+  --brand-40: #0C3B5E;
+  --brand-50: #0E4775;
+  --brand-60: #0F548C;
+  --brand-70: #115EA3;
+  --brand-80: #0F6CBD;  /* Primary Brand Color */
+  --brand-90: #2886DE;
+  --brand-100: #479EF5;
+  --brand-110: #62ABF5;
+  --brand-120: #77B7F7;
+  --brand-130: #96C6FA;
+  --brand-140: #B4D6FA;
+  --brand-150: #CFE4FA;
+  --brand-160: #EBF3FC;
+
+  /* ============================================
+   * NEUTRAL COLORS - Gray Scale
+   * ============================================ */
+  --neutral-2: #FAFAFA;
+  --neutral-4: #F5F5F5;
+  --neutral-6: #F0F0F0;
+  --neutral-8: #EBEBEB;
+  --neutral-10: #E6E6E6;
+  --neutral-12: #E0E0E0;
+  --neutral-14: #DBDBDB;
+  --neutral-16: #D6D6D6;
+  --neutral-18: #D1D1D1;
+  --neutral-20: #CCCCCC;
+  --neutral-24: #C2C2C2;
+  --neutral-26: #BDBDBD;
+  --neutral-28: #B8B8B8;
+  --neutral-30: #B3B3B3;
+  --neutral-34: #A3A3A3;
+  --neutral-36: #9E9E9E;
+  --neutral-40: #949494;
+  --neutral-44: #8A8A8A;
+  --neutral-50: #757575;
+  --neutral-60: #666666;
+  --neutral-70: #525252;
+  --neutral-80: #3D3D3D;
+  --neutral-84: #333333;
+  --neutral-90: #292929;
+  --neutral-94: #1F1F1F;
+  --neutral-96: #1A1A1A;
+  --neutral-98: #141414;
+  --neutral-100: #0F0F0F;
+
+  /* ============================================
+   * SEMANTIC COLORS - Status & Feedback
+   * ============================================ */
+  /* Success - Green */
+  --success-background: #DFF6DD;
+  --success-foreground: #107C10;
+  --success-border: #54B054;
+
+  /* Warning - Yellow/Orange */
+  --warning-background: #FFF4CE;
+  --warning-foreground: #835C00;
+  --warning-border: #FFB900;
+
+  /* Error/Danger - Red */
+  --error-background: #FDE7E9;
+  --error-foreground: #C50F1F;
+  --error-border: #DC626D;
+
+  /* Info - Blue */
+  --info-background: #EBF3FC;
+  --info-foreground: #0F6CBD;
+  --info-border: #62ABF5;
+
+  /* ============================================
+   * EXTENDED PALETTE - Data Visualization
+   * ============================================ */
+  --palette-red: #D13438;
+  --palette-orange: #CA5010;
+  --palette-yellow: #FFB900;
+  --palette-green: #107C10;
+  --palette-teal: #038387;
+  --palette-cyan: #0078D4;
+  --palette-blue: #0F6CBD;
+  --palette-purple: #8764B8;
+  --palette-magenta: #C239B3;
+  --palette-pink: #E3008C;
+
+  /* ============================================
+   * BACKGROUND COLORS
+   * ============================================ */
+  --bg-canvas: #FAFAFA;
+  --bg-card: #FFFFFF;
+  --bg-card-secondary: #F5F5F5;
+  --bg-subtle: #FAFAFA;
+  --bg-hover: #F0F0F0;
+  --bg-pressed: #E6E6E6;
+  --bg-selected: #EBF3FC;
+  --bg-disabled: #F0F0F0;
+
+  /* ============================================
+   * FOREGROUND/TEXT COLORS
+   * ============================================ */
+  --text-primary: #242424;
+  --text-secondary: #616161;
+  --text-tertiary: #707070;
+  --text-disabled: #A3A3A3;
+  --text-on-brand: #FFFFFF;
+  --text-link: #0F6CBD;
+  --text-link-hover: #115EA3;
+
+  /* ============================================
+   * BORDER COLORS
+   * ============================================ */
+  --border-subtle: #E6E6E6;
+  --border-default: #D6D6D6;
+  --border-strong: #ABABAB;
+  --border-brand: #0F6CBD;
+  --border-focus: #000000;
+
+  /* ============================================
+   * SHADOW TOKENS
+   * ============================================ */
+  --shadow-2: 0px 1px 2px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12);
+  --shadow-4: 0px 2px 4px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12);
+  --shadow-8: 0px 4px 8px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12);
+  --shadow-16: 0px 8px 16px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12);
+  --shadow-28: 0px 14px 28px rgba(0, 0, 0, 0.24), 0px 0px 8px rgba(0, 0, 0, 0.12);
+  --shadow-64: 0px 32px 64px rgba(0, 0, 0, 0.24), 0px 0px 8px rgba(0, 0, 0, 0.20);
+
+  /* ============================================
+   * SPACING TOKENS
+   * ============================================ */
+  --spacing-none: 0;
+  --spacing-xxs: 2px;
+  --spacing-xs: 4px;
+  --spacing-s: 8px;
+  --spacing-m: 12px;
+  --spacing-l: 16px;
+  --spacing-xl: 20px;
+  --spacing-xxl: 24px;
+  --spacing-xxxl: 32px;
+
+  /* ============================================
+   * BORDER RADIUS TOKENS
+   * ============================================ */
+  --radius-none: 0;
+  --radius-small: 2px;
+  --radius-medium: 4px;
+  --radius-large: 6px;
+  --radius-xlarge: 8px;
+  --radius-circular: 9999px;
+
+  /* ============================================
+   * TYPOGRAPHY TOKENS
+   * ============================================ */
+  --font-family: 'Segoe UI', 'Segoe UI Web', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', sans-serif;
+  --font-family-mono: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+
+  /* Font Sizes */
+  --font-size-100: 10px;
+  --font-size-200: 12px;
+  --font-size-300: 14px;
+  --font-size-400: 16px;
+  --font-size-500: 20px;
+  --font-size-600: 24px;
+  --font-size-700: 28px;
+  --font-size-800: 32px;
+  --font-size-900: 40px;
+  --font-size-1000: 68px;
+
+  /* Line Heights */
+  --line-height-100: 14px;
+  --line-height-200: 16px;
+  --line-height-300: 20px;
+  --line-height-400: 22px;
+  --line-height-500: 28px;
+  --line-height-600: 32px;
+  --line-height-700: 36px;
+  --line-height-800: 40px;
+  --line-height-900: 52px;
+  --line-height-1000: 92px;
+
+  /* Font Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ============================================
+   * TRANSITION TOKENS
+   * ============================================ */
+  --duration-ultra-fast: 50ms;
+  --duration-faster: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 400ms;
+  --duration-ultra-slow: 500ms;
+
+  --easing-ease: cubic-bezier(0.33, 0, 0.67, 1);
+  --easing-ease-in: cubic-bezier(0.42, 0, 1, 1);
+  --easing-ease-out: cubic-bezier(0, 0, 0.58, 1);
+  --easing-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+/* ============================================
+ * DARK THEME OVERRIDES
+ * ============================================ */
+[data-theme="dark"] {
+  --bg-canvas: #1A1A1A;
+  --bg-card: #292929;
+  --bg-card-secondary: #333333;
+  --bg-subtle: #1F1F1F;
+  --bg-hover: #3D3D3D;
+  --bg-pressed: #525252;
+  --bg-selected: #082338;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #D6D6D6;
+  --text-tertiary: #ABABAB;
+  --text-disabled: #707070;
+
+  --border-subtle: #3D3D3D;
+  --border-default: #525252;
+  --border-strong: #707070;
+}

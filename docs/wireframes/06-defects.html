@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TestHub Pro - Defect Management | Fluent 2 Wireframe</title>
+  <link rel="stylesheet" href="assets/fluent2-tokens.css">
+  <link rel="stylesheet" href="assets/fluent2-components.css">
+  <style>
+    /* ============================================
+     * PAGE LAYOUT
+     * ============================================ */
+    .app-shell {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background-color: var(--bg-card);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: var(--spacing-l);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-m);
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--brand-80), var(--brand-100));
+      border-radius: var(--radius-medium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+    .logo-text {
+      font-size: var(--font-size-400);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .project-switcher {
+      margin: var(--spacing-l);
+      padding: var(--spacing-m);
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-medium);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .project-info {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-m);
+    }
+
+    .project-avatar {
+      width: 28px;
+      height: 28px;
+      background-color: var(--palette-teal);
+      border-radius: var(--radius-medium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-200);
+    }
+
+    .project-name {
+      font-weight: var(--font-weight-medium);
+      font-size: var(--font-size-300);
+    }
+
+    .project-key {
+      font-size: var(--font-size-200);
+      color: var(--text-secondary);
+    }
+
+    .nav-menu {
+      flex: 1;
+      padding: var(--spacing-s);
+      overflow-y: auto;
+    }
+
+    .nav-section {
+      margin-bottom: var(--spacing-l);
+    }
+
+    .nav-section-title {
+      padding: var(--spacing-s) var(--spacing-m);
+      font-size: var(--font-size-100);
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-tertiary);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-m);
+      padding: var(--spacing-s) var(--spacing-m);
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-medium);
+      cursor: pointer;
+      margin-bottom: 2px;
+    }
+
+    .nav-item:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background-color: var(--bg-selected);
+      color: var(--brand-80);
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background-color: var(--error-background);
+      color: var(--error-foreground);
+      font-size: var(--font-size-100);
+      padding: 2px 6px;
+      border-radius: var(--radius-circular);
+    }
+
+    .sidebar-footer {
+      padding: var(--spacing-m);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-m);
+      padding: var(--spacing-s);
+      border-radius: var(--radius-medium);
+      cursor: pointer;
+    }
+
+    .user-menu:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .user-name {
+      font-weight: var(--font-weight-medium);
+    }
+
+    .user-role {
+      font-size: var(--font-size-200);
+      color: var(--text-secondary);
+    }
+
+    /* ============================================
+     * MAIN CONTENT
+     * ============================================ */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+    }
+
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-m) var(--spacing-xl);
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      height: 56px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-l);
+    }
+
+    .page-title {
+      font-size: var(--font-size-500);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-m);
+    }
+
+    /* ============================================
+     * DEFECTS CONTENT
+     * ============================================ */
+    .defects-content {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Defect List Panel */
+    .defect-list-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .list-toolbar {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-m);
+      padding: var(--spacing-m) var(--spacing-l);
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .toolbar-tabs {
+      display: flex;
+      gap: var(--spacing-xs);
+    }
+
+    .toolbar-tab {
+      padding: var(--spacing-xs) var(--spacing-m);
+      background: none;
+      border: none;
+      font-size: var(--font-size-300);
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-radius: var(--radius-medium);
+    }
+
+    .toolbar-tab:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .toolbar-tab.active {
+      background-color: var(--bg-selected);
+      color: var(--brand-80);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .toolbar-divider {
+      width: 1px;
+      height: 24px;
+      background-color: var(--border-subtle);
+    }
+
+    .filter-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      padding: var(--spacing-xs) var(--spacing-m);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-medium);
+      font-size: var(--font-size-300);
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .filter-btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .filter-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .toolbar-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-s);
+      font-size: var(--font-size-200);
+      color: var(--text-secondary);
+    }
+
+    /* Kanban Board */
+    .kanban-board {
+      flex: 1;
+      display: flex;
+      gap: var(--spacing-l);
+      padding: var(--spacing-l);
+      overflow-x: auto;
+    }
+
+    .kanban-column {
+      width: 300px;
+      min-width: 300px;
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-xlarge);
+      display: flex;
+      flex-direction: column;
+      max-height: 100%;
+    }
+
+    .column-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-m) var(--spacing-l);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .column-title {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-s);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .column-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-circular);
+    }
+
+    .column-dot.new { background-color: var(--info-foreground); }
+    .column-dot.open { background-color: var(--brand-80); }
+    .column-dot.in-progress { background-color: var(--warning-border); }
+    .column-dot.resolved { background-color: var(--success-foreground); }
+    .column-dot.closed { background-color: var(--neutral-50); }
+
+    .column-count {
+      font-size: var(--font-size-200);
+      color: var(--text-secondary);
+      background-color: var(--bg-card);
+      padding: 2px 8px;
+      border-radius: var(--radius-circular);
+    }
+
+    .column-actions {
+      display: flex;
+      gap: var(--spacing-xs);
+    }
+
+    .column-action-btn {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-small);
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: var(--text-tertiary);
+    }
+
+    .column-action-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .column-action-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .column-cards {
+      flex: 1;
+      padding: var(--spacing-s);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-s);
+    }
+
+    /* Defect Card */
+    .defect-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-medium);
+      padding: var(--spacing-m);
+      cursor: pointer;
+      transition: all var(--duration-fast);
+    }
+
+    .defect-card:hover {
+      border-color: var(--border-default);
+      box-shadow: var(--shadow-4);
+    }
+
+    .defect-card.selected {
+      border-color: var(--brand-80);
+      box-shadow: 0 0 0 1px var(--brand-80);
+    }
+
+    .defect-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-s);
+    }
+
+    .defect-key {
+      font-family: var(--font-family-mono);
+      font-size: var(--font-size-200);
+      color: var(--text-link);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .defect-severity {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xxs);
+      font-size: var(--font-size-100);
+      padding: 2px 6px;
+      border-radius: var(--radius-small);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .defect-severity.critical {
+      background-color: var(--error-background);
+      color: var(--error-foreground);
+    }
+
+    .defect-severity.high {
+      background-color: #FFF0E6;
+      color: var(--palette-orange);
+    }
+
+    .defect-severity.medium {
+      background-color: var(--warning-background);
+      color: var(--warning-foreground);
+    }
+
+    .defect-severity.low {
+      background-color: var(--success-background);
+      color: var(--success-foreground);
+    }
+
+    .defect-title {
+      font-size: var(--font-size-300);
+      font-weight: var(--font-weight-medium);
+      margin-bottom: var(--spacing-s);
+      line-height: 1.4;
+    }
+
+    .defect-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-s);
+      font-size: var(--font-size-200);
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-m);
+    }
+
+    .defect-meta-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xxs);
+    }
+
+    .defect-meta-item svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .defect-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .defect-assignee {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+    }
+
+    .assignee-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-circular);
+      background-color: var(--palette-purple);
+      color: white;
+      font-size: var(--font-size-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--font-weight-medium);
+    }
+
+    .defect-tags {
+      display: flex;
+      gap: var(--spacing-xxs);
+    }
+
+    .defect-tag {
+      font-size: var(--font-size-100);
+      padding: 2px 6px;
+      background-color: var(--neutral-10);
+      border-radius: var(--radius-small);
+      color: var(--text-secondary);
+    }
+
+    /* SLA Warning */
+    .sla-warning {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xxs);
+      font-size: var(--font-size-100);
+      color: var(--error-foreground);
+      margin-top: var(--spacing-s);
+      padding-top: var(--spacing-s);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .sla-warning svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* ============================================
+     * DETAIL PANEL
+     * ============================================ */
+    .detail-panel {
+      width: 480px;
+      background-color: var(--bg-card);
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .detail-header {
+      padding: var(--spacing-l);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .detail-header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-m);
+    }
+
+    .detail-key {
+      font-family: var(--font-family-mono);
+      font-size: var(--font-size-200);
+      color: var(--text-link);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+    }
+
+    .detail-key svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .detail-actions {
+      display: flex;
+      gap: var(--spacing-s);
+    }
+
+    .detail-title {
+      font-size: var(--font-size-500);
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.3;
+    }
+
+    .detail-status-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-m);
+      margin-top: var(--spacing-m);
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      padding: var(--spacing-xs) var(--spacing-m);
+      border-radius: var(--radius-medium);
+      font-size: var(--font-size-200);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .status-badge.open {
+      background-color: var(--info-background);
+      color: var(--info-foreground);
+    }
+
+    .status-badge svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .workflow-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      padding: var(--spacing-xs) var(--spacing-m);
+      background-color: var(--brand-80);
+      color: white;
+      border: none;
+      border-radius: var(--radius-medium);
+      font-size: var(--font-size-200);
+      cursor: pointer;
+    }
+
+    .workflow-btn:hover {
+      background-color: var(--brand-70);
+    }
+
+    .workflow-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .detail-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .detail-tab {
+      padding: var(--spacing-m) var(--spacing-l);
+      background: none;
+      border: none;
+      font-size: var(--font-size-300);
+      color: var(--text-secondary);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .detail-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .detail-tab.active {
+      color: var(--brand-80);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .detail-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--brand-80);
+    }
+
+    .detail-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--spacing-l);
+    }
+
+    .detail-section {
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .detail-section-title {
+      font-size: var(--font-size-200);
+      font-weight: var(--font-weight-semibold);
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: var(--spacing-m);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-m);
+    }
+
+    .field-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xxs);
+    }
+
+    .field-label {
+      font-size: var(--font-size-200);
+      color: var(--text-tertiary);
+    }
+
+    .field-value {
+      font-size: var(--font-size-300);
+    }
+
+    .field-value.severity-critical {
+      color: var(--error-foreground);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .description-content {
+      font-size: var(--font-size-300);
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+
+    /* Steps to Reproduce */
+    .steps-list {
+      list-style: decimal;
+      padding-left: var(--spacing-l);
+      font-size: var(--font-size-300);
+      line-height: 1.8;
+    }
+
+    .steps-list li {
+      margin-bottom: var(--spacing-xs);
+    }
+
+    /* Expected/Actual */
+    .result-box {
+      padding: var(--spacing-m);
+      border-radius: var(--radius-medium);
+      font-size: var(--font-size-300);
+      line-height: 1.5;
+      margin-bottom: var(--spacing-m);
+    }
+
+    .result-box.expected {
+      background-color: var(--success-background);
+      border-left: 3px solid var(--success-foreground);
+    }
+
+    .result-box.actual {
+      background-color: var(--error-background);
+      border-left: 3px solid var(--error-foreground);
+    }
+
+    .result-label {
+      font-size: var(--font-size-200);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    /* Linked Items */
+    .linked-items {
+      list-style: none;
+    }
+
+    .linked-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-m);
+      padding: var(--spacing-s);
+      border-radius: var(--radius-medium);
+      cursor: pointer;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .linked-item:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .linked-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-small);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .linked-icon.test-case {
+      background-color: var(--brand-160);
+      color: var(--brand-80);
+    }
+
+    .linked-icon.requirement {
+      background-color: var(--palette-purple);
+      color: white;
+    }
+
+    .linked-icon svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .linked-info {
+      flex: 1;
+    }
+
+    .linked-key {
+      font-family: var(--font-family-mono);
+      font-size: var(--font-size-200);
+      color: var(--text-link);
+    }
+
+    .linked-title {
+      font-size: var(--font-size-300);
+    }
+
+    /* Activity Timeline */
+    .activity-timeline {
+      position: relative;
+      padding-left: var(--spacing-xl);
+    }
+
+    .activity-timeline::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: var(--border-subtle);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: var(--spacing-l);
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: calc(-1 * var(--spacing-xl) + 4px);
+      width: 16px;
+      height: 16px;
+      border-radius: var(--radius-circular);
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-default);
+    }
+
+    .timeline-dot.comment {
+      background-color: var(--info-background);
+      border-color: var(--info-foreground);
+    }
+
+    .timeline-dot.status {
+      background-color: var(--success-background);
+      border-color: var(--success-foreground);
+    }
+
+    .timeline-dot.assignment {
+      background-color: var(--warning-background);
+      border-color: var(--warning-border);
+    }
+
+    .timeline-content {
+      background-color: var(--bg-subtle);
+      padding: var(--spacing-m);
+      border-radius: var(--radius-medium);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .timeline-author {
+      font-weight: var(--font-weight-medium);
+    }
+
+    .timeline-time {
+      font-size: var(--font-size-200);
+      color: var(--text-tertiary);
+    }
+
+    .timeline-text {
+      font-size: var(--font-size-300);
+      line-height: 1.5;
+    }
+
+    .timeline-action {
+      font-size: var(--font-size-200);
+      color: var(--text-secondary);
+    }
+
+    .timeline-action strong {
+      color: var(--text-primary);
+    }
+
+    /* Comment Input */
+    .comment-input-section {
+      padding: var(--spacing-l);
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-subtle);
+    }
+
+    .comment-input-wrapper {
+      display: flex;
+      gap: var(--spacing-m);
+    }
+
+    .comment-input {
+      flex: 1;
+      padding: var(--spacing-m);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-medium);
+      font-family: var(--font-family);
+      font-size: var(--font-size-300);
+      resize: none;
+      min-height: 80px;
+    }
+
+    .comment-input:focus {
+      outline: none;
+      border-color: var(--brand-80);
+    }
+
+    .comment-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--spacing-s);
+      margin-top: var(--spacing-s);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+            </svg>
+          </div>
+          <span class="logo-text">TestHub Pro</span>
+        </div>
+      </div>
+
+      <div class="project-switcher">
+        <div class="project-info">
+          <div class="project-avatar">EP</div>
+          <div>
+            <div class="project-name">E-Commerce Platform</div>
+            <div class="project-key">ECP</div>
+          </div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M4 6l4 4 4-4H4z"/>
+        </svg>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section">
+          <div class="nav-section-title">Main</div>
+          <a class="nav-item" href="01-dashboard.html">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Test Management</div>
+          <a class="nav-item" href="03-test-cases.html">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6z"/>
+            </svg>
+            <span>Test Cases</span>
+          </a>
+          <a class="nav-item">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+            </svg>
+            <span>Test Plans</span>
+          </a>
+          <a class="nav-item" href="05-test-execution.html">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7L8 5z"/>
+            </svg>
+            <span>Test Execution</span>
+          </a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Tracking</div>
+          <a class="nav-item">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+            </svg>
+            <span>Requirements</span>
+          </a>
+          <a class="nav-item active" href="06-defects.html">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5c-.49 0-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8z"/>
+            </svg>
+            <span>Defects</span>
+            <span class="nav-badge">47</span>
+          </a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Insights</div>
+          <a class="nav-item" href="07-reports.html">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+            </svg>
+            <span>Reports</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-menu">
+          <div class="avatar">JD</div>
+          <div>
+            <div class="user-name">John Doe</div>
+            <div class="user-role">QA Lead</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-left">
+          <h1 class="page-title">Defects</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+            </svg>
+            Export
+          </button>
+          <button class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+            New Defect
+          </button>
+        </div>
+      </header>
+
+      <div class="defects-content">
+        <!-- Defect List / Kanban -->
+        <div class="defect-list-panel">
+          <div class="list-toolbar">
+            <div class="toolbar-tabs">
+              <button class="toolbar-tab active">Board</button>
+              <button class="toolbar-tab">List</button>
+            </div>
+            <div class="toolbar-divider"></div>
+            <button class="filter-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/>
+              </svg>
+              Filter
+            </button>
+            <button class="filter-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3z"/>
+              </svg>
+              Assignee
+            </button>
+            <div class="toolbar-right">
+              47 defects
+            </div>
+          </div>
+
+          <!-- Kanban Board -->
+          <div class="kanban-board">
+            <!-- New Column -->
+            <div class="kanban-column">
+              <div class="column-header">
+                <div class="column-title">
+                  <span class="column-dot new"></span>
+                  New
+                </div>
+                <span class="column-count">8</span>
+              </div>
+              <div class="column-cards">
+                <div class="defect-card">
+                  <div class="defect-card-header">
+                    <span class="defect-key">ECP-852</span>
+                    <span class="defect-severity critical">Critical</span>
+                  </div>
+                  <div class="defect-title">Payment gateway returns 500 error on checkout</div>
+                  <div class="defect-meta">
+                    <span class="defect-meta-item">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2z"/>
+                      </svg>
+                      2h ago
+                    </span>
+                  </div>
+                  <div class="defect-footer">
+                    <div class="defect-assignee">
+                      <div class="assignee-avatar">--</div>
+                      <span style="font-size: var(--font-size-200); color: var(--text-tertiary);">Unassigned</span>
+                    </div>
+                  </div>
+                  <div class="sla-warning">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                    </svg>
+                    SLA: 4h remaining
+                  </div>
+                </div>
+
+                <div class="defect-card">
+                  <div class="defect-card-header">
+                    <span class="defect-key">ECP-851</span>
+                    <span class="defect-severity high">High</span>
+                  </div>
+                  <div class="defect-title">User session expires without warning</div>
+                  <div class="defect-meta">
+                    <span class="defect-meta-item">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2z"/>
+                      </svg>
+                      5h ago
+                    </span>
+                  </div>
+                  <div class="defect-footer">
+                    <div class="defect-assignee">
+                      <div class="assignee-avatar">--</div>
+                    </div>
+                    <div class="defect-tags">
+                      <span class="defect-tag">Auth</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Open Column -->
+            <div class="kanban-column">
+              <div class="column-header">
+                <div class="column-title">
+                  <span class="column-dot open"></span>
+                  Open
+                </div>
+                <span class="column-count">12</span>
+              </div>
+              <div class="column-cards">
+                <div class="defect-card selected">
+                  <div class="defect-card-header">
+                    <span class="defect-key">ECP-847</span>
+                    <span class="defect-severity critical">Critical</span>
+                  </div>
+                  <div class="defect-title">Cart total calculation incorrect with multiple discounts</div>
+                  <div class="defect-meta">
+                    <span class="defect-meta-item">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2z"/>
+                      </svg>
+                      1d ago
+                    </span>
+                  </div>
+                  <div class="defect-footer">
+                    <div class="defect-assignee">
+                      <div class="assignee-avatar" style="background-color: var(--palette-teal);">MJ</div>
+                      <span style="font-size: var(--font-size-200);">Mike J.</span>
+                    </div>
+                    <div class="defect-tags">
+                      <span class="defect-tag">Cart</span>
+                      <span class="defect-tag">Pricing</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="defect-card">
+                  <div class="defect-card-header">
+                    <span class="defect-key">ECP-845</span>
+                    <span class="defect-severity medium">Medium</span>
+                  </div>
+                  <div class="defect-title">Search results not sorted by relevance</div>
+                  <div class="defect-meta">
+                    <span class="defect-meta-item">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2z"/>
+                      </svg>
+                      2d ago
+                    </span>
+                  </div>
+                  <div class="defect-footer">
+                    <div class="defect-assignee">
+                      <div class="assignee-avatar" style="background-color: var(--palette-orange);">ED</div>
+                      <span style="font-size: var(--font-size-200);">Emily D.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- In Progress Column -->
+            <div class="kanban-column">
+              <div class="column-header">
+                <div class="column-title">
+                  <span class="column-dot in-progress"></span>
+                  In Progress
+                </div>
+                <span class="column-count">15</span>
+              </div>
+              <div class="column-cards">
+                <div class="defect-card">
+                  <div class="defect-card-header">
+                    <span class="defect-key">ECP-842</span>
+                    <span class="defect-severity high">High</span>
+                  </div>
+                  <div class="defect-title">Email notifications not sending for order updates</div>
+                  <div class="defect-meta">
+                    <span class="defect-meta-item">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2z"/>
+                      </svg>
+                      3d ago
+                    </span>
+                  </div>
+                  <div class="defect-footer">
+                    <div class="defect-assignee">
+                      <div class="assignee-avatar">SC</div>
+                      <span style="font-size: var(--font-size-200);">Sarah C.</span>
+                    </div>
+                    <div class="defect-tags">
+                      <span class="defect-tag">Email</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="defect-card">
+                  <div class="defect-card-header">
+                    <span class="defect-key">ECP-840</span>
+                    <span class="defect-severity low">Low</span>
+                  </div>
+                  <div class="defect-title">Product image zoom not working on mobile</div>
+                  <div class="defect-meta">
+                    <span class="defect-meta-item">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2z"/>
+                      </svg>
+                      4d ago
+                    </span>
+                  </div>
+                  <div class="defect-footer">
+                    <div class="defect-assignee">
+                      <div class="assignee-avatar" style="background-color: var(--palette-cyan);">AK</div>
+                      <span style="font-size: var(--font-size-200);">Alex K.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Resolved Column -->
+            <div class="kanban-column">
+              <div class="column-header">
+                <div class="column-title">
+                  <span class="column-dot resolved"></span>
+                  Resolved
+                </div>
+                <span class="column-count">8</span>
+              </div>
+              <div class="column-cards">
+                <div class="defect-card">
+                  <div class="defect-card-header">
+                    <span class="defect-key">ECP-838</span>
+                    <span class="defect-severity medium">Medium</span>
+                  </div>
+                  <div class="defect-title">Address validation fails for PO boxes</div>
+                  <div class="defect-meta">
+                    <span class="defect-meta-item">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2z"/>
+                      </svg>
+                      1w ago
+                    </span>
+                  </div>
+                  <div class="defect-footer">
+                    <div class="defect-assignee">
+                      <div class="assignee-avatar" style="background-color: var(--palette-teal);">MJ</div>
+                      <span style="font-size: var(--font-size-200);">Mike J.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Closed Column -->
+            <div class="kanban-column">
+              <div class="column-header">
+                <div class="column-title">
+                  <span class="column-dot closed"></span>
+                  Closed
+                </div>
+                <span class="column-count">4</span>
+              </div>
+              <div class="column-cards">
+                <div class="defect-card">
+                  <div class="defect-card-header">
+                    <span class="defect-key">ECP-835</span>
+                    <span class="defect-severity low">Low</span>
+                  </div>
+                  <div class="defect-title">Typo in checkout confirmation message</div>
+                  <div class="defect-meta">
+                    <span class="defect-meta-item">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2z"/>
+                      </svg>
+                      2w ago
+                    </span>
+                  </div>
+                  <div class="defect-footer">
+                    <div class="defect-assignee">
+                      <div class="assignee-avatar" style="background-color: var(--palette-orange);">ED</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail Panel -->
+        <div class="detail-panel">
+          <div class="detail-header">
+            <div class="detail-header-top">
+              <span class="detail-key">
+                ECP-847
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 19H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
+                </svg>
+              </span>
+              <div class="detail-actions">
+                <button class="btn btn-subtle btn-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z"/>
+                  </svg>
+                </button>
+                <button class="btn btn-subtle btn-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <h2 class="detail-title">Cart total calculation incorrect with multiple discounts</h2>
+            <div class="detail-status-row">
+              <span class="status-badge open">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                </svg>
+                Open
+              </span>
+              <button class="workflow-btn">
+                Start Progress
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="detail-tabs">
+            <button class="detail-tab active">Details</button>
+            <button class="detail-tab">Activity</button>
+            <button class="detail-tab">Links</button>
+          </div>
+
+          <div class="detail-content">
+            <div class="detail-section">
+              <div class="field-grid">
+                <div class="field-item">
+                  <span class="field-label">Severity</span>
+                  <span class="field-value severity-critical">Critical</span>
+                </div>
+                <div class="field-item">
+                  <span class="field-label">Priority</span>
+                  <span class="field-value">High</span>
+                </div>
+                <div class="field-item">
+                  <span class="field-label">Assignee</span>
+                  <span class="field-value">Mike Johnson</span>
+                </div>
+                <div class="field-item">
+                  <span class="field-label">Reporter</span>
+                  <span class="field-value">Sarah Chen</span>
+                </div>
+                <div class="field-item">
+                  <span class="field-label">Created</span>
+                  <span class="field-value">Dec 16, 2025</span>
+                </div>
+                <div class="field-item">
+                  <span class="field-label">Environment</span>
+                  <span class="field-value">Staging</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <h3 class="detail-section-title">Description</h3>
+              <p class="description-content">
+                When a user applies multiple discount codes to their cart, the total is calculated incorrectly. The system appears to be applying the discounts sequentially rather than on the original total, resulting in a lower-than-expected final price.
+              </p>
+            </div>
+
+            <div class="detail-section">
+              <h3 class="detail-section-title">Steps to Reproduce</h3>
+              <ol class="steps-list">
+                <li>Add multiple items to cart (total > $100)</li>
+                <li>Apply 10% discount code "SAVE10"</li>
+                <li>Apply $5 off coupon code "FIVE"</li>
+                <li>Observe the calculated total</li>
+              </ol>
+            </div>
+
+            <div class="detail-section">
+              <h3 class="detail-section-title">Expected vs Actual</h3>
+              <div class="result-box expected">
+                <div class="result-label">Expected Result</div>
+                For a $100 cart: 10% off ($10) + $5 off = $85 total
+              </div>
+              <div class="result-box actual">
+                <div class="result-label">Actual Result</div>
+                For a $100 cart: Shows $80.50 total (10% off $100 = $90, then 10% off $90 = $81, then -$0.50?)
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <h3 class="detail-section-title">Linked Test Cases</h3>
+              <ul class="linked-items">
+                <li class="linked-item">
+                  <div class="linked-icon test-case">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6z"/>
+                    </svg>
+                  </div>
+                  <div class="linked-info">
+                    <div class="linked-key">TC-1156</div>
+                    <div class="linked-title">Verify cart total with multiple coupons</div>
+                  </div>
+                </li>
+                <li class="linked-item">
+                  <div class="linked-icon requirement">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+                    </svg>
+                  </div>
+                  <div class="linked-info">
+                    <div class="linked-key">REQ-CART-045</div>
+                    <div class="linked-title">Discount stacking rules</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="detail-section">
+              <h3 class="detail-section-title">Activity</h3>
+              <div class="activity-timeline">
+                <div class="timeline-item">
+                  <div class="timeline-dot comment"></div>
+                  <div class="timeline-content">
+                    <div class="timeline-header">
+                      <span class="timeline-author">Mike Johnson</span>
+                      <span class="timeline-time">2 hours ago</span>
+                    </div>
+                    <p class="timeline-text">Found the root cause - the discount service is applying percentage discounts recursively. Working on a fix.</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot assignment"></div>
+                  <div class="timeline-content">
+                    <p class="timeline-action">
+                      <strong>Sarah Chen</strong> assigned this to <strong>Mike Johnson</strong>
+                    </p>
+                    <span class="timeline-time">1 day ago</span>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot status"></div>
+                  <div class="timeline-content">
+                    <p class="timeline-action">
+                      <strong>Sarah Chen</strong> changed status from <strong>New</strong> to <strong>Open</strong>
+                    </p>
+                    <span class="timeline-time">1 day ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="comment-input-section">
+            <textarea class="comment-input" placeholder="Add a comment..."></textarea>
+            <div class="comment-actions">
+              <button class="btn btn-secondary btn-small">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/>
+                </svg>
+                Attach
+              </button>
+              <button class="btn btn-primary btn-small">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
